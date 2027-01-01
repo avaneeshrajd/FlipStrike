@@ -15,9 +15,9 @@ public class Target : MonoBehaviour
     [SerializeField] Transform arrows;
     [SerializeField] Effects effects;
 
+    [SerializeField] Animator hitAnimator;
     float driftTime;
     float nextWake;
-    float hitScale;
     float pause;
 
     public bool Contains(Vector2 point)
@@ -31,7 +31,7 @@ public class Target : MonoBehaviour
     {
         gameObject.SetActive(true);
         StopAllCoroutines();
-        driftTime = hitScale = pause = 0f;
+        driftTime = pause = 0f;
     }
 
     void Update()
@@ -44,12 +44,12 @@ public class Target : MonoBehaviour
 
         float time = Time.time;
         float bob = 1f + Mathf.Sin(time * 2.1f) * 0.025f;
-        visual.localScale = Vector3.one * (bob + hitScale);
+        visual.localScale = Vector3.one * bob;
         visual.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(time * 1.3f) * 5f);
 
         foam.localRotation = Quaternion.Euler(0f, 0f, time * 12f);
-        foam.localScale = Vector3.one * (1f + Mathf.Sin(time * 2.1f + 1f) * 0.04f + hitScale);
-        arrows.localScale = Vector3.one * (1f + Mathf.Abs(Mathf.Sin(time * 3f)) * 0.07f + hitScale);
+        foam.localScale = Vector3.one * (1f + Mathf.Sin(time * 2.1f + 1f) * 0.04f);
+        arrows.localScale = Vector3.one * (1f + Mathf.Abs(Mathf.Sin(time * 3f)) * 0.07f);
 
         if (time > nextWake)
         {
@@ -61,7 +61,6 @@ public class Target : MonoBehaviour
     public void PlayHit()
     {
         pause = 1.4f;
-        StopAllCoroutines();
-        StartCoroutine(Tween.Run(0.9f, t => hitScale = -0.22f * t, Ease.Wobble));
+        hitAnimator.SetTrigger("Hit");
     }
 }
