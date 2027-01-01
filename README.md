@@ -43,4 +43,4 @@ A WebGL build must be opened through a web server, not by double-clicking `index
 - **Style:** slanted panels, heavy italic type, and a navy, yellow and red palette give a sports broadcast look.
 - **Font:** Barlow Condensed Black Italic (Google Fonts, SIL Open Font License).
 - **Art and sound:** original vector art (sources in `ArtSource`) and synthesised sounds. No Asset Store content.
-- **AI tools:** I built the target hit animation myself in Unity with an Animator. I used Claude Code (Anthropic) for the rest of the code and animation, and for the art, sounds and scene setup.
+- **AI tools:** I built the target hit animation myself in Unity with an Animator. I used Claude Code (Anthropic) for the rest of the code, shader and scene UI enhancement.
