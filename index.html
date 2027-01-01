@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flip Strike</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #071a3d; overflow: hidden; }
+    body { display: flex; align-items: center; justify-content: center; }
+    /* Always 16:9 and always fits inside the browser window. */
+    canvas { width: min(100vw, 177.78vh); height: min(56.25vw, 100vh); outline: none; }
+    #loading { position: fixed; color: #ffd60a; font: italic 900 32px sans-serif; }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" width="1920" height="1080" tabindex="-1"></canvas>
+  <div id="loading">LOADING 0%</div>
+  <script src="Build/WebGL.loader.js"></script>
+  <script>
+    const canvas = document.getElementById("unity-canvas");
+    const loading = document.getElementById("loading");
+    createUnityInstance(canvas, {
+      dataUrl: "Build/WebGL.data.unityweb",
+      frameworkUrl: "Build/WebGL.framework.js.unityweb",
+      codeUrl: "Build/WebGL.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "FlipStrike",
+      productName: "Flip Strike",
+      productVersion: "1.0"
+    }, p => loading.textContent = "LOADING " + Math.round(p * 100) + "%")
+      .then(() => { loading.remove(); canvas.focus(); })
+      .catch(error => loading.textContent = error);
+  </script>
+</body>
+</html>
